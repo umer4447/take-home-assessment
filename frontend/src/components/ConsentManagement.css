@@ -13,7 +13,12 @@
 
 .consent-header h2 {
   color: #333;
-  font-size: 1.5rem;
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .create-btn {
@@ -49,16 +54,19 @@
 }
 
 .create-consent-form {
-  background: white;
-  border-radius: 8px;
-  padding: 2rem;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 2.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
 }
 
 .create-consent-form h3 {
-  margin-bottom: 1.5rem;
-  color: #333;
+  margin-bottom: 2rem;
+  color: #667eea;
+  font-size: 1.3rem;
+  font-weight: 700;
 }
 
 .form-group {
@@ -110,6 +118,7 @@
   display: flex;
   gap: 1rem;
   margin-bottom: 2rem;
+  flex-wrap: wrap;
 }
 
 .consent-filters button {
@@ -118,6 +127,7 @@
   background: white;
   border-radius: 8px;
   font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
 }
@@ -125,12 +135,15 @@
 .consent-filters button:hover {
   border-color: #667eea;
   color: #667eea;
+  background: rgba(102, 126, 234, 0.05);
+  transform: translateY(-2px);
 }
 
 .consent-filters button.active {
-  background: #667eea;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  border-color: #667eea;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
 .consents-list {
@@ -141,78 +154,117 @@
 
 .consent-card {
   background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 1.5rem;
-  transition: all 0.3s;
+  border: 1px solid #e0e7ff;
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
 .consent-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-color: #667eea;
+  box-shadow: 0 12px 30px rgba(102, 126, 234, 0.2);
+  border-color: rgba(102, 126, 234, 0.4);
+  transform: translateY(-4px);
 }
 
-.consent-header-info {
+.consent-card-header {
   display: flex;
   justify-content: space-between;
-  align-items: start;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
-  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1.5rem;
+}
+
+.consent-patient {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #667eea;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  border: 2px solid rgba(102, 126, 234, 0.3);
 }
 
 .consent-purpose {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 700;
   color: #333;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
 }
 
 .consent-status {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.25rem;
+  border-radius: 20px;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .consent-status.active {
   background: #e8f5e9;
-  color: #388e3c;
+  color: #2e7d32;
+  border: 2px solid #4caf50;
 }
 
 .consent-status.pending {
   background: #fff3e0;
-  color: #f57c00;
+  color: #e65100;
+  border: 2px solid #ff9800;
+}
+
+.consent-status.revoked {
+  background: #ffebee;
+  color: #c62828;
+  border: 2px solid #ef5350;
 }
 
 .consent-details {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(102, 126, 234, 0.1);
 }
 
 .consent-detail-item {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.consent-detail-item label {
+  font-size: 0.75rem;
   color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
 }
 
-.consent-detail-item strong {
+.consent-detail-item span {
+  font-size: 0.95rem;
   color: #333;
-  min-width: 120px;
+  font-weight: 500;
 }
 
-.consent-wallet {
+.wallet-address {
   font-family: 'Courier New', monospace;
   word-break: break-all;
   color: #667eea;
+  font-weight: 600;
+  padding: 0;
+  margin: 0;
+  text-indent: 0;
 }
 
-.consent-tx-hash {
+.tx-hash {
   font-family: 'Courier New', monospace;
   word-break: break-all;
   color: #999;
@@ -222,34 +274,51 @@
 .consent-actions {
   display: flex;
   gap: 1rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
+  padding-top: 1.5rem;
   border-top: 1px solid #e0e0e0;
 }
 
-.action-btn {
-  padding: 0.5rem 1rem;
-  border: 1px solid #e0e0e0;
-  background: white;
-  border-radius: 6px;
-  font-size: 0.9rem;
+.approve-btn,
+.revoke-btn {
+  flex: 1;
+  padding: 0.85rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.action-btn:hover {
-  border-color: #667eea;
-  color: #667eea;
-}
-
-.action-btn.primary {
-  background: #667eea;
+.approve-btn {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
   color: white;
-  border-color: #667eea;
 }
 
-.action-btn.primary:hover {
-  background: #5568d3;
+.approve-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+}
+
+.revoke-btn {
+  background: white;
+  color: #ef5350;
+  border: 2px solid #ef5350;
+}
+
+.revoke-btn:hover {
+  background: #ef5350;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 83, 80, 0.3);
+}
+
+.no-consents {
+  text-align: center;
+  padding: 3rem;
+  color: #999;
+  font-size: 1.1rem;
 }
 
 .loading {

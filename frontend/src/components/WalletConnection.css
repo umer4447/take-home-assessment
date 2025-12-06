@@ -43,6 +43,7 @@
 .address-text {
   font-family: 'Courier New', monospace;
   font-weight: 600;
+  color: white;
 }
 
 .disconnect-btn {

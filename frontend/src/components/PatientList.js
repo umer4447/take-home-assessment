@@ -7,38 +7,41 @@ const PatientList = ({ onSelectPatient }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [pagination, setPagination] = useState(null);
 
-  // TODO: Implement the fetchPatients function
-  // This function should:
-  // 1. Call apiService.getPatients with appropriate parameters (page, limit, search)
-  // 2. Update the patients state with the response data
-  // 3. Update the pagination state
-  // 4. Handle loading and error states
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchTerm(searchTerm);
+      setCurrentPage(1);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
   const fetchPatients = async () => {
-    // Your implementation here
-    setLoading(true);
     try {
-      // TODO: Call API and update state
+      const data = await apiService.getPatients(currentPage, 10, debouncedSearchTerm);
+      setPatients(data.patients);
+      setPagination(data.pagination);
+      setError(null);
+      setLoading(false);
     } catch (err) {
       setError(err.message);
-    } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
     fetchPatients();
-  }, [currentPage, searchTerm]);
+  }, [currentPage, debouncedSearchTerm]);
 
-  // TODO: Implement search functionality
-  // Add a debounce or handle search input changes
   const handleSearch = (e) => {
-    // Your implementation here
+    setSearchTerm(e.target.value);
   };
 
-  if (loading) {
+  if (loading && patients.length === 0) {
     return (
       <div className="patient-list-container">
         <div className="loading">Loading patients...</div>
@@ -58,31 +61,64 @@ const PatientList = ({ onSelectPatient }) => {
     <div className="patient-list-container">
       <div className="patient-list-header">
         <h2>Patients</h2>
-        {/* TODO: Add search input field */}
         <input
           type="text"
           placeholder="Search patients..."
           className="search-input"
-          // TODO: Add value, onChange handlers
+          value={searchTerm}
+          onChange={handleSearch}
         />
       </div>
 
-      {/* TODO: Implement patient list display */}
-      {/* Map through patients and display them */}
-      {/* Each patient should be clickable and call onSelectPatient with patient.id */}
       <div className="patient-list">
-        {/* Your implementation here */}
-        <div className="placeholder">
-          <p>Patient list will be displayed here</p>
-          <p>Implement the patient list rendering</p>
-        </div>
+        {patients.map((patient) => (
+          <div
+            key={patient.id}
+            className="patient-card"
+            onClick={() => onSelectPatient(patient.id)}
+          >
+            <div className="patient-card-header">
+              <div>
+                <div className="patient-name">{patient.name}</div>
+                <div className="patient-id">{patient.patientId}</div>
+              </div>
+            </div>
+            <div className="patient-info">
+              <div className="patient-info-item">
+                <span>📧</span>
+                <span>{patient.email}</span>
+              </div>
+              <div className="patient-info-item">
+                <span>📱</span>
+                <span>{patient.phone}</span>
+              </div>
+              <div className="patient-info-item">
+                <span>🎂</span>
+                <span>{patient.dateOfBirth}</span>
+              </div>
+            </div>
+            <div className="patient-wallet">{patient.walletAddress}</div>
+          </div>
+        ))}
       </div>
 
-      {/* TODO: Implement pagination controls */}
-      {/* Show pagination buttons if pagination data is available */}
       {pagination && (
         <div className="pagination">
-          {/* Your pagination implementation here */}
+          <button
+            onClick={() => setCurrentPage(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+          <span className="pagination-info">
+            Page {pagination.page} of {pagination.totalPages} ({pagination.total} total)
+          </span>
+          <button
+            onClick={() => setCurrentPage(currentPage + 1)}
+            disabled={currentPage >= pagination.totalPages}
+          >
+            Next
+          </button>
         </div>
       )}
     </div>

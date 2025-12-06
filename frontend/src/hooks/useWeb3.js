@@ -51,11 +51,16 @@ export const useWeb3 = () => {
 
   const connectWallet = async () => {
     try {
+      // Wait for ethereum object to be available
       if (typeof window.ethereum === 'undefined') {
-        alert('Please install MetaMask to use this application');
-        return;
+        // Try checking for specific MetaMask object
+        if (!window.ethereum && !window.web3) {
+          alert('MetaMask is not detected. Please make sure:\n1. MetaMask extension is installed\n2. You are using Chrome/Brave/Edge browser\n3. Refresh the page after installing');
+          return;
+        }
       }
 
+      // Request account access
       const accounts = await window.ethereum.request({
         method: 'eth_requestAccounts',
       });
@@ -67,7 +72,11 @@ export const useWeb3 = () => {
       }
     } catch (error) {
       console.error('Error connecting wallet:', error);
-      alert('Failed to connect wallet. Please try again.');
+      if (error.code === 4001) {
+        alert('Please approve the connection request in MetaMask');
+      } else {
+        alert('Failed to connect wallet: ' + error.message);
+      }
     }
   };
 
